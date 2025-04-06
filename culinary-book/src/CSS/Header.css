@@ -1,0 +1,52 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fafafa;
+    padding: 16px 32px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #eaeaea;
+    border-radius: 0 0 12px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+  }
+  
+  .user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .user-info span {
+    font-size: 16px;
+    color: #444;
+    background-color: #f2f2f2;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+  }
+  
+  .logout {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  .logout:hover {
+    background-color: #8d1a1a;
+    transform: translateY(-1px);
+  }
+  

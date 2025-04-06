@@ -1,0 +1,126 @@
+// src/favorite/favorite.controller.ts
+import { Controller, Post, Body, Get, Param } from '@nestjs/common';
+import { FavoriteService } from './favorite.service';
+import { Favorite } from './favorite.model';
+
+@Controller('favorite')
+export class FavoriteController {
+  constructor(private readonly favoriteService: FavoriteService) {}
+
+  @Post('add')
+  async addFavorite(@Body() favorite: Favorite) {
+    try {
+      return await this.favoriteService.addFavorite(favorite);
+    } catch (error) {
+      console.error('Ошибка при добавлении в избранное:', error.message);
+      throw new Error('Ошибка при добавлении в избранное: ' + error.message);
+    }
+  }
+
+  @Get('user/:email')
+  async getFavorites(@Param('email') email: string) {
+    return this.favoriteService.getUserFavorites(email);  // Обновил путь
+  }
+}
+// src/favorite/favorite.model.ts
+import { Column, Model, Table, ForeignKey } from 'sequelize-typescript';
+
+@Table
+export class Favorite extends Model {
+  @Column
+  userEmail: string;
+
+
+  @Column
+  recipeId: number;
+}
+// src/favorite/favorite.service.ts
+import { Injectable } from '@nestjs/common';
+import { InjectModel } from '@nestjs/sequelize';
+import { Favorite } from './favorite.model';
+import { Recipe } from '../recipe/recipe.model';
+
+@Injectable()
+export class FavoriteService {
+  constructor(@InjectModel(Favorite) private favoriteModel: typeof Favorite) {}
+
+  async addFavorite(favorite: Partial<Favorite>) {
+    try {
+      return await this.favoriteModel.create(favorite);
+    } catch (error) {
+      console.error('Ошибка при добавлении в избранное:', error);
+      throw new Error('Ошибка при добавлении в избранное');
+    }
+  }
+
+  async getUserFavorites(userEmail: string) {
+    const favorites = await Favorite.findAll({
+      where: { userEmail },
+    });
+
+    const recipeIds = favorites.map(favorite => favorite.recipeId);
+    
+    const recipes = await Recipe.findAll({
+      where: { id: recipeIds },
+    });
+
+    return recipes;
+  }
+}
+// src/favorite/favorite.module.ts
+import { Module } from '@nestjs/common';
+import { SequelizeModule } from '@nestjs/sequelize';
+import { Favorite } from './favorite.model';
+import { FavoriteController } from './favorite.controller';
+import { FavoriteService } from './favorite.service';
+
+@Module({
+  imports: [SequelizeModule.forFeature([Favorite])],
+  controllers: [FavoriteController],
+  providers: [FavoriteService],
+})
+export class FavoriteModule {}
+// src/components/FavoriteRecipes.js
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
+
+const FavoriteRecipes = ({ userEmail }) => {
+  const [favorites, setFavorites] = useState([]);
+
+  useEffect(() => {
+    // Получаем избранные рецепты пользователя по email
+    axios
+      .get(`http://localhost:3000/favorite/user/${userEmail}`)
+      .then((response) => {
+        setFavorites(response.data);
+      })
+      .catch((error) => {
+        console.error('Ошибка при получении избранных рецептов:', error);
+      });
+  }, [userEmail]);
+
+  return (
+    <div>
+      <h1>Избранные рецепты</h1>
+      {favorites.length > 0 ? (
+        <ul>
+          {favorites.map((recipe) => (
+            <li key={recipe.id}>
+              <h3>{recipe.title}</h3>
+              <p>{recipe.ingredients}</p>
+              <img src={recipe.imageUrl} alt={recipe.title} width={100} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>У вас нет избранных рецептов.</p>
+      )}
+    </div>
+  );
+};
+
+export default FavoriteRecipes;
+
+
+
+

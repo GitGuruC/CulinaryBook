@@ -1,0 +1,190 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  
+  h2 {
+    text-align: center;
+    margin-top: 20px;
+    color: #333;
+  }
+  
+  .form-container,
+  select,
+  input[type="text"] {
+    margin: 10px auto;
+    display: block;
+    padding: 10px;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+  
+  button {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 8px 4px;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #cc4444;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    width: 90%;
+    margin: 20px auto;
+  }
+  
+  li {
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+    margin: 10px 0;
+  }
+  
+  textarea,
+  input[type="number"] {
+    width: 90%;
+    max-width: 400px;
+    padding: 8px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    display: block;
+  }
+  
+  h3 {
+    color: #444;
+    margin-bottom: 10px;
+  }
+  
+  p {
+    margin: 4px 0;
+  }
+  .button-group {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px auto;
+    flex-wrap: wrap;
+  }
+  
+  .search{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dark {
+    background-color: #181818; /* Темный фон */
+    color: #f1f1f1; /* Светлый текст */
+  }
+  
+  .dark button {
+    background-color: #444; /* Темные кнопки */
+    color: #fff;
+  }
+  
+  .dark h2, .dark h3, .dark p {
+    color: #fff; /* Светлый цвет текста */
+  }
+  
+  .dark .form-container,
+  .dark select,
+  .dark input[type="text"] {
+    background-color: #333; /* Темный фон для полей */
+    color: #f1f1f1; /* Светлый текст в полях */
+    border: 1px solid #555; /* Темная граница */
+  }
+  
+  .dark .button-group {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px auto;
+    flex-wrap: wrap;
+  }
+  
+  .dark ul li {
+    background-color: #222; /* Темный фон для карточек рецептов */
+    color: #f1f1f1; /* Светлый текст */
+    border: 1px solid #444; /* Темная граница */
+  }
+  
+  .dark textarea,
+  .dark input[type="number"] {
+    background-color: #333;
+    color: #f1f1f1;
+    border: 1px solid #555;
+  }
+  
+  /* Стили для изображения остаются без изменений */
+  .dark img {
+    border-radius: 8px;
+    border: 1px solid #444; /* Темная граница вокруг изображений */
+  }
+  
+  .dark header {
+    background-color: #222;
+    color: #f1f1f1;
+    padding: 20px;
+    text-align: center;
+  }
+  
+  .dark header button {
+    background-color: #444;
+    color: #fff;
+  }
+  /* Стиль футера */
+footer {
+  background-color: #f1f1f1;
+  color: #333;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  bottom: 0;
+}
+
+footer .footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+footer .social-links {
+  margin-top: 10px;
+}
+
+footer .social-links a {
+  margin: 0 15px;
+  color: #ff6b6b;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+footer .social-links a:hover {
+  color: #8d1a1a;
+}
